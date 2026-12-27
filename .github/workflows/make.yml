@@ -78,7 +78,7 @@ jobs:
         if: steps.version_check.outputs.release_exists == 'false'
         run: chmod +x gradlew
 
-      # compile shadow fat jar with bundled dependencies
+      # compile shadow fat jar with bundled self-installer and demise.json
       - name: Build shadow jar
         if: steps.version_check.outputs.release_exists == 'false'
         run: ./gradlew shadowJar --no-daemon
@@ -96,7 +96,7 @@ jobs:
           echo "$SHA256 *$JAR_FILE" > checksum.sha256
           echo "computed sha256: $SHA256"
 
-      # publish github release with compiled binaries and instructions
+      # publish github release with compiled binaries and 1-click instructions
       - name: Publish new version release
         if: steps.version_check.outputs.release_exists == 'false'
         uses: softprops/action-gh-release@v2
@@ -117,11 +117,10 @@ jobs:
 
             ---
 
-            ### Installation Instructions
-            1. Download `${{ steps.checksum.outputs.jar_file }}` and rename it to `demise.jar`.
-            2. Download `demise.json`.
-            3. Copy both files into your `.minecraft` directory:
-               * Windows path: `%appdata%\.minecraft\versions\demise\`
-               * Verify the files are named `demise.jar` and `demise.json`.
-            4. In your Minecraft launcher (Vanilla, HMCL, Prism, PojavLauncher):
-               * Select the `demise` version profile and launch.
+            ### Installation (1-Click Self-Installer)
+            1. Download `${{ steps.checksum.outputs.jar_file }}`.
+            2. **Double-click it** (or run `java -jar ${{ steps.checksum.outputs.jar_file }}`) to automatically install `demise.jar` and `demise.json` into `.minecraft/versions/demise/`.
+            3. Open your Minecraft launcher (Vanilla, Prism, HMCL) and launch the `demise` profile.
+
+            > **Mobile / PojavLauncher / Manual:** Download both `${{ steps.checksum.outputs.jar_file }}` (renamed to `demise.jar`) and `demise.json` into `versions/demise/`.
+``` 🎮✨
