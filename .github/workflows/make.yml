@@ -123,4 +123,3 @@ jobs:
             3. Open your Minecraft launcher (Vanilla, Prism, HMCL) and launch the `demise` profile.
 
             > **Mobile / PojavLauncher / Manual:** Download both `${{ steps.checksum.outputs.jar_file }}` (renamed to `demise.jar`) and `demise.json` into `versions/demise/`.
-``` 🎮✨
